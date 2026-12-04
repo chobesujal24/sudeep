@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Lightbulb, SunDim, Factory, Sun, Wrench, TowerControl } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import StatsBar from "@/components/StatsBar";
 import HomeContent from "@/components/HomeContent";
@@ -61,8 +60,8 @@ export default function HomePage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
             </span>
-            <span className="text-xs font-semibold text-white/80 uppercase tracking-[0.2em] leading-none">
-              ISO 9001:2015 Certified &bull; BIS Approved
+            <span className="text-[10px] sm:text-xs font-semibold text-white/80 uppercase tracking-[0.14em] sm:tracking-[0.2em] leading-none text-center">
+              ISO 9001:2015 Certified &bull; BIS Licensed &bull; GeM Registered
             </span>
           </div>
 
@@ -82,20 +81,28 @@ export default function HomePage() {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-center w-full max-w-sm sm:max-w-none mx-auto">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-green-600 text-white text-sm font-semibold uppercase tracking-widest rounded hover:bg-green-500 transition-all duration-300 min-w-[200px]"
+              className="px-6 sm:px-8 py-4 bg-green-600 text-white text-[13px] sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-widest rounded hover:bg-green-500 transition-all duration-300 text-center"
             >
-              Request OEM Quote
+              Request a Quote
             </Link>
-            <Link
-              href="/product"
-              className="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-semibold uppercase tracking-widest rounded hover:bg-white/20 transition-all duration-300 min-w-[200px]"
+            <a
+              href="https://wa.me/919922996236?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 sm:px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[13px] sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-widest rounded hover:bg-white/20 transition-all duration-300 text-center no-underline"
             >
-              Explore Catalog
-            </Link>
+              Call / WhatsApp +91 99229 96236
+            </a>
           </div>
+          <Link
+            href="/product"
+            className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
+          >
+            Explore the catalogue →
+          </Link>
         </div>
 
         {/* Bottom trust bar */}
@@ -142,22 +149,17 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Product Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {[
-              { icon: <Lightbulb className="w-6 h-6" />, title: "LED Street Lights", desc: "20W to 200W LED street lights for highways, urban roads, and residential colonies. IP66 rated, BIS certified with precision optics." },
-              { icon: <SunDim className="w-6 h-6" />, title: "LED Flood Lights", desc: "50W to 500W industrial LED flood lights for stadiums, warehouses, factory yards, and building facades. IP65 rated." },
-              { icon: <Factory className="w-6 h-6" />, title: "LED Highbay Lights", desc: "LED highbay lights for warehouses, factories, and industrial facilities. Energy savings up to 70% with 50,000+ hour lifespan." },
-              { icon: <Sun className="w-6 h-6" />, title: "Solar Street Lights", desc: "All-in-one and split-type solar street lights with lithium battery, MPPT controller, and high-lumen LED for off-grid lighting." },
-              { icon: <Wrench className="w-6 h-6" />, title: "Octagonal & Conical Poles", desc: "Hot-dip galvanized octagonal poles (4m–12m), conical poles, swaged poles, and decorative poles for street light mounting." },
-              { icon: <TowerControl className="w-6 h-6" />, title: "Highmast Poles", desc: "Highmast lighting poles (15m–35m) with raising & lowering mechanism for highway interchanges, airports, and stadiums." },
-            ].map((item, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-green-300 hover:shadow-md transition-all group">
-                <div className="w-10 h-10 bg-green-50 border border-green-200 rounded-lg flex items-center justify-center text-green-700 mb-4">{item.icon}</div>
-                <h3 className="font-bold text-slate-900 text-base mb-2 group-hover:text-green-700 transition-colors">{item.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          {/* Range summary — keywords in prose; the live category grid lives above */}
+          <div className="mb-14 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600">
+            <p className="md:col-span-3 leading-relaxed">
+              <strong className="text-slate-800">LED street lights</strong> (24W–200W, IP66, BIS R-71015989),{" "}
+              <strong className="text-slate-800">LED flood lights</strong> (50W–1000W, BIS R-71029483),{" "}
+              <strong className="text-slate-800">LED highbay lights</strong> (80W–250W, BIS R-71028037),{" "}
+              <strong className="text-slate-800">solar street lights</strong> in all-in-one, integrated and split-type builds,{" "}
+              <strong className="text-slate-800">octagonal, conical and swaged poles</strong> (4 m–12 m, hot-dip galvanised to IS 4759) and{" "}
+              <strong className="text-slate-800">highmast poles</strong> (15 m–35 m) with raising-and-lowering mechanisms —
+              one manufacturer, one test bench, one warranty.
+            </p>
           </div>
 
           {/* Two Column: Content + Credentials */}
@@ -212,7 +214,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <Link href="/contact" className="block w-full mt-8 py-3 bg-green-600 text-white text-center text-sm font-bold uppercase tracking-wider rounded-lg hover:bg-green-500 transition-colors no-underline">
-                Get OEM Quote →
+                Request a Quote →
               </Link>
             </div>
           </div>

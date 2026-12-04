@@ -8,17 +8,23 @@ import { Icons } from "./Icons";
 export default function FloatingButtons() {
   const site = useSiteSettings();
   const [showTop, setShowTop] = useState(false);
+  const [showActions, setShowActions] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
+    const onScroll = () => {
+      setShowTop(window.scrollY > 500);
+      setShowActions(window.scrollY > 400);
+    };
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <div className="no-print">
-      {/* Floating action buttons */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+      {/* Floating action buttons — appear once past the hero so they never cover the hero CTAs */}
+      <AnimatePresence>
+        {showActions && (
+        <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
         <motion.a
           href={`https://wa.me/${whatsappNumber(site.whatsapp)}?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting`}
           target="_blank"
@@ -29,7 +35,8 @@ export default function FloatingButtons() {
           whileTap={{ opacity: 0.8 }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.5 }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ type: "spring", stiffness: 200, damping: 15 }}
         >
           <Icons.WhatsApp className="w-6 h-6" />
         </motion.a>
@@ -41,11 +48,14 @@ export default function FloatingButtons() {
           whileTap={{ opacity: 0.8 }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.7 }}
+          exit={{ opacity: 0, y: 20 }}
+          transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.05 }}
         >
           <Icons.Phone className="w-6 h-6" />
         </motion.a>
-      </div>
+        </div>
+        )}
+      </AnimatePresence>
 
       {/* Back to top */}
       <AnimatePresence>

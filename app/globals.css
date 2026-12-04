@@ -14,8 +14,10 @@
   --color-primary-light: #DCFCE7;
   --color-accent: #15803d;
   --color-accent-glow: rgba(21, 128, 61, 0.4);
+  --color-highlight: #B45309;
+  --color-highlight-bg: #FEF3C7;
   --color-text-secondary: #475569;
-  --color-text-muted: #64748B;
+  --color-text-muted: #475569;
   --color-border: #E2E8F0;
   --color-border-accent: #CBD5E1;
   --font-heading: 'Montserrat', sans-serif;
@@ -87,51 +89,6 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), var(--font-body), sans-serif;
 }
 
-/* ========================================
-   ANNOUNCEMENT MARQUEE BAR
-   ======================================== */
-
-.announcement-bar {
-  background: linear-gradient(90deg, #064E3B, #065F46, #064E3B);
-  overflow: hidden;
-  position: relative;
-}
-
-.announcement-bar::before,
-.announcement-bar::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 60px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.announcement-bar::before {
-  left: 0;
-  background: linear-gradient(90deg, #064E3B, transparent);
-}
-
-.announcement-bar::after {
-  right: 0;
-  background: linear-gradient(-90deg, #064E3B, transparent);
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  display: flex;
-  animation: marquee 40s linear infinite;
-  width: max-content;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
 
 /* ========================================
    NAVBAR — Glassmorphism + Scroll
@@ -330,12 +287,6 @@ h1, h2, h3, h4, h5, h6 {
   0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
   40% { transform: translateY(-12px) translateX(-50%); }
   60% { transform: translateY(-6px) translateX(-50%); }
-}
-
-/* Infinite logo scroll */
-@keyframes logo-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 
 /* Number counting shimmer */
@@ -614,25 +565,6 @@ h1, h2, h3, h4, h5, h6 {
   color: #78350F;
 }
 
-/* ========================================
-   INFINITE LOGO SCROLL
-   ======================================== */
-
-.logo-scroll-container {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
-}
-
-.logo-scroll-track {
-  display: flex;
-  animation: logo-scroll 30s linear infinite;
-  width: max-content;
-}
-
-.logo-scroll-track:hover {
-  animation-play-state: paused;
-}
 
 /* ========================================
    FAQ
@@ -772,5 +704,4 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .marquee-track, .logo-scroll-track { animation: none !important; }
 }

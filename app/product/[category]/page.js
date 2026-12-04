@@ -5,6 +5,7 @@ import ProductFilterView from "@/components/ProductFilterView";
 import { getProductData } from "@/lib/getProductData";
 import { supabase } from "@/lib/supabase";
 import { jsonForHtml } from "@/lib/sanitizeBlogHtml.mjs";
+import { getCategoryCopy } from "@/lib/categoryCopy";
 
 export const revalidate = 60; // ISR: cache page, refresh data every 60s in background
 
@@ -64,6 +65,8 @@ export default async function CategoryPage({ params }) {
   const filteredProducts = productsArray.filter(
     p => p.category?.toLowerCase() === category.name?.toLowerCase()
   );
+
+  const categoryCopy = getCategoryCopy(category);
 
   // Fetch all categories for sidebar navigation
   const { data: allCategories } = await supabase
@@ -190,7 +193,7 @@ export default async function CategoryPage({ params }) {
                   <p className="text-white text-sm font-bold mb-1">Need Custom Specs?</p>
                   <p className="text-slate-400 text-xs mb-3">OEM solutions available</p>
                   <Link href="/contact" className="block w-full py-2.5 bg-green-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-green-500 transition-colors">
-                    Get Quote
+                    Request a Quote
                   </Link>
                 </div>
               </div>
@@ -219,34 +222,51 @@ export default async function CategoryPage({ params }) {
               Looking for specific wattage, dimensions, or photometric requirements? We manufacture custom solutions tailored to your project.
             </p>
           </div>
-          <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-800 font-bold uppercase tracking-widest hover:bg-slate-100 transition-colors border max-w-max shrink-0">
-            Request Engineering Specs →
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+            <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-800 font-bold uppercase tracking-widest hover:bg-slate-100 transition-colors border max-w-max">
+              Request a Quote
+            </Link>
+            <a href="https://wa.me/919922996236?text=Hello%2C%20I%20need%20pricing%20and%20specs" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 border-2 border-white/70 text-white font-bold uppercase tracking-widest hover:bg-white/10 transition-colors max-w-max no-underline">
+              Call / WhatsApp
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* ═══ SEO Content Block ═══ */}
+      {/* ═══ Category copy — unique per range ═══ */}
       <section className="py-16 bg-white border-t border-slate-100">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-2xl font-bold text-slate-900 mb-4">
-            {category.name} Manufacturer in Aurangabad, India
+            {category.name} — engineering notes from the factory
           </h2>
-          <div className="text-slate-600 text-sm leading-relaxed space-y-4">
-            <p>
-              Sudeep Engineers is a leading manufacturer of {category.name.toLowerCase()} based in Waluj MIDC, Aurangabad, Maharashtra. 
-              Our {category.name.toLowerCase()} are designed and manufactured in-house using premium-grade components, ensuring maximum energy efficiency and durability 
-              for demanding industrial and commercial environments.
-            </p>
-            <p>
-              All our {category.name.toLowerCase()} products comply with BIS (Bureau of Indian Standards) requirements and are manufactured under 
-              ISO 9001:2015 quality management systems. We serve government bodies, PSUs including BHEL, NTPC, and Indian Railways, 
-              as well as private infrastructure companies across India.
-            </p>
-            <p>
-              As a registered GeM (Government e-Marketplace) supplier and MSME enterprise, Sudeep Engineers provides competitive OEM pricing 
-              with flexible minimum order quantities. Contact us today for customized {category.name.toLowerCase()} solutions with 
-              specific wattage ratings, photometric distributions, and IP protection grades.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
+            <div className="text-slate-600 text-sm md:text-[15px] leading-relaxed space-y-4">
+              <p>{categoryCopy.intro}</p>
+              <p>
+                Every unit is built and tested at Plot No. 20, Gut No. 170, CIDCO Walujmahanagar-1,
+                Aurangabad 431136 — the same address on our ISO 9001:2015 certificate and BIS licences.
+                Datasheets, LM-79 test records and licence copies travel with every proposal.
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-4 py-3">
+                {categoryCopy.standards}
+              </p>
+            </div>
+            <aside className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4">
+                Where this range goes
+              </h3>
+              <ul className="space-y-2.5">
+                {categoryCopy.applications.map((app, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                    <span className="text-green-700 font-bold mt-0.5 shrink-0">✓</span>
+                    {app}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/industries" className="inline-block mt-5 text-sm font-bold text-green-700 hover:text-green-900 transition-colors no-underline">
+                See industries we serve →
+              </Link>
+            </aside>
           </div>
         </div>
       </section>

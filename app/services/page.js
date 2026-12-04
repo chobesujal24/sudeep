@@ -140,7 +140,7 @@ export default function ServicesPage() {
                   href="/contact"
                   className="inline-flex px-6 py-3 rounded-md bg-gradient-to-r from-green-600 to-green-700 text-white font-semibold hover:-translate-y-0.5 transition-all no-underline text-sm"
                 >
-                  Get Quote for {service.title} →
+                  Request a Quote →
                 </Link>
               </div>
 
@@ -183,11 +183,11 @@ export default function ServicesPage() {
               Need LED Lighting or Solar Infrastructure?
             </h2>
             <p className="text-white/90 text-[1.05rem] mb-8 max-w-[500px] mx-auto relative z-10">
-              Contact us today for a free consultation and competitive quote. We deliver quality from Waluj MIDC, Aurangabad.
+              Send the specification or BOQ — we acknowledge every enquiry within 24 hours and return a priced technical proposal from our Waluj MIDC plant within 48 hours.
             </p>
             <Link href="/contact"
               className="relative z-10 inline-flex px-8 py-3.5 rounded-md bg-white text-green-700 font-semibold hover:-translate-y-0.5 hover:bg-gray-100 transition-all no-underline">
-              Request Free Quote →
+              Request a Quote →
             </Link>
           </div>
         </div>

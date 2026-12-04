@@ -113,7 +113,7 @@ export default function ContactForm() {
 
       {submitted && (
         <div role="status" className="bg-green-500/10 border border-green-500/20 rounded-lg p-4 text-green-500 font-medium text-sm text-center">
-          ✅ Thank you for your enquiry! We&apos;ll get back to you within 24 hours.
+          ✅ Enquiry received. We acknowledge within 24 hours and share a technical proposal within 48 hours.
         </div>
       )}
 
@@ -122,7 +122,7 @@ export default function ContactForm() {
         disabled={loading}
         className="w-full px-6 py-3.5 rounded-lg bg-gradient-to-r from-green-600 to-green-800 text-white font-semibold hover:-translate-y-0.5 hover:shadow-[0_6px_25px_rgba(22,101,52,0.25)] focus:-translate-y-0.5 transition-all cursor-pointer border-none text-sm disabled:opacity-70 disabled:cursor-not-allowed"
       >
-        {loading ? "Sending Enquiry..." : "Submit Enquiry →"}
+        {loading ? "Sending enquiry…" : "Request a Quote"}
       </button>
 
       <p className="text-xs text-slate-600 text-center">

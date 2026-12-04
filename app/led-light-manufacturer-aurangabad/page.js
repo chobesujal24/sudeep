@@ -111,7 +111,7 @@ export default function LEDManufacturerAurangabad() {
                   <span className="bg-green-600/8 border border-green-600/12 rounded-full px-3 py-0.5 text-xs text-green-500">{p.feature}</span>
                 </div>
                 <Link href="/contact" className="text-green-500 text-sm font-semibold no-underline hover:text-green-400">
-                  Get Quote →
+                  Request a Quote →
                 </Link>
               </div>
             ))}

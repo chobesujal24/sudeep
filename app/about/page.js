@@ -197,7 +197,7 @@ export default function AboutPage() {
                 {[
                   { label: "Industrial Units Nearby", val: "2,000+" },
                   { label: "Year Established", val: "2019" },
-                  { label: "Facility Area", val: "Modern" },
+                  { label: "Facility Area (sq ft)", val: "10,000+" },
                   { label: "Location", val: "Waluj MIDC" },
                 ].map((s, i) => (
                   <div key={i} className="bg-[color:var(--color-section)] border border-[color:var(--color-border)] rounded-xl p-4 text-center">
@@ -241,11 +241,26 @@ export default function AboutPage() {
               <div className="w-14 h-14 rounded-lg bg-[color:var(--color-primary)]/10 border border-[color:var(--color-primary)]/15 flex items-center justify-center text-[color:var(--color-primary)] mb-6">
                 <Telescope className="w-7 h-7" />
               </div>
-              <h2 className="font-heading font-bold text-2xl mb-4 text-[color:var(--color-foreground)]">Company Overview</h2>
-              <p className="text-[color:var(--color-text-secondary)] opacity-80 leading-relaxed">
-                Sudeep Engineers is a Proprietorship Firm incorporated on 04-Jun-2019, having its registered office located at Aurangabad, Maharashtra.
-                The major activity of Sudeep Engineers is Manufacturing, Sub-classified into Manufacture of LED infrastructure and solar power assemblies.
-                Sudeep Engineers is classified as a Micro enterprise in the financial year 2024-25. It has its unit situated at Aurangabad, Maharashtra.
+              <h2 className="font-heading font-bold text-2xl mb-4 text-[color:var(--color-foreground)]">How We Are Registered</h2>
+              <dl className="space-y-2.5 text-sm">
+                {[
+                  ["Constitution", "Proprietorship, established 4 June 2019, Aurangabad, Maharashtra"],
+                  ["Udyam / MSME class", "Micro enterprise (FY 2024-25) — eligible for MSME tender preference"],
+                  ["Major activity", "Manufacture of LED luminaires and solar power assemblies"],
+                  ["Tax & procurement", "GST registered; GeM-listed seller for government buyers"],
+                ].map(([label, value], i) => (
+                  <div key={i} className="flex gap-3">
+                    <dt className="w-32 shrink-0 font-semibold text-[color:var(--color-text-muted)] uppercase text-[11px] tracking-wider pt-0.5">{label}</dt>
+                    <dd className="flex-1 text-[color:var(--color-text-secondary)]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-[color:var(--color-text-secondary)] opacity-80 leading-relaxed mt-5 text-sm">
+                Being an MSME is a buying advantage, not a limitation: you get purchase-preference
+                pricing under public procurement rules, direct access to the owner-engineer on every
+                order, and a factory small enough to re-tool for your specification within days.
+                Certificate numbers and PDFs are on our{" "}
+                <Link href="/certifications" className="text-[color:var(--color-primary)] font-semibold hover:underline">certifications page</Link>.
               </p>
             </div>
           </div>
@@ -260,13 +275,21 @@ export default function AboutPage() {
             <h2 className="text-[clamp(1.5rem,3vw,2.25rem)] font-heading font-bold text-[#FFFFFF] mb-4 relative z-10">
               Partner with Sudeep Engineers
             </h2>
-            <p className="text-[#FFFFFF]/90 text-[1.05rem] mb-8 max-w-[500px] mx-auto relative z-10">
-              Let&apos;s discuss your LED lighting or Solar infrastructure project requirements.
+            <p className="text-[#FFFFFF]/90 text-[1.05rem] mb-8 max-w-[560px] mx-auto relative z-10">
+              Send the specification, BOQ or tender number. We acknowledge within 24 hours and return a
+              technical proposal with datasheets and compliance documents in 48 hours.
             </p>
-            <Link href="/contact"
-              className="relative z-10 inline-flex px-8 py-3.5 rounded-full bg-white text-green-800 font-bold hover:bg-slate-100 hover:shadow-lg transition-all no-underline">
-              Contact Us Today →
-            </Link>
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-4">
+              <Link href="/contact"
+                className="inline-flex px-8 py-3.5 rounded-full bg-white text-green-800 font-bold hover:bg-slate-100 hover:shadow-lg transition-all no-underline">
+                Request a Quote
+              </Link>
+              <a href="https://wa.me/919922996236?text=Hello%2C%20I%20want%20to%20discuss%20a%20lighting%20project"
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex px-8 py-3.5 rounded-full border-2 border-white/70 text-white font-bold hover:bg-white/10 transition-all no-underline">
+                Call / WhatsApp +91 99229 96236
+              </a>
+            </div>
           </div>
         </div>
       </section>
