@@ -60,7 +60,7 @@ export default function HomePage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
             </span>
-            <span className="text-xs font-semibold text-white/80 uppercase tracking-[0.2em] leading-none">
+            <span className="text-[10px] sm:text-xs font-semibold text-white/80 uppercase tracking-[0.14em] sm:tracking-[0.2em] leading-none text-center">
               ISO 9001:2015 Certified &bull; BIS Licensed &bull; GeM Registered
             </span>
           </div>
@@ -81,10 +81,10 @@ export default function HomePage() {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-center w-full max-w-sm sm:max-w-none mx-auto">
             <Link
               href="/contact"
-              className="px-8 py-4 bg-green-600 text-white text-sm font-semibold uppercase tracking-widest rounded hover:bg-green-500 transition-all duration-300 min-w-[200px]"
+              className="px-6 sm:px-8 py-4 bg-green-600 text-white text-[13px] sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-widest rounded hover:bg-green-500 transition-all duration-300 text-center"
             >
               Request a Quote
             </Link>
@@ -92,7 +92,7 @@ export default function HomePage() {
               href="https://wa.me/919922996236?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-semibold uppercase tracking-widest rounded hover:bg-white/20 transition-all duration-300 min-w-[200px]"
+              className="px-6 sm:px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-[13px] sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-widest rounded hover:bg-white/20 transition-all duration-300 text-center no-underline"
             >
               Call / WhatsApp +91 99229 96236
             </a>

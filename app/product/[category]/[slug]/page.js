@@ -166,14 +166,14 @@ export default async function ProductPage({ params }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
 
             {/* Left Col: Imagery */}
-            <div className="lg:col-span-4 w-full">
+            <div className="lg:col-span-4 w-full order-1">
               <div className="bg-white border border-slate-200 p-2 shadow-sm lg:sticky lg:top-28 rounded-lg">
                 <ImageGallery images={product.images || []} productName={product.name} />
               </div>
             </div>
 
             {/* Middle Col: Specifications */}
-            <div className="lg:col-span-5 flex flex-col">
+            <div className="lg:col-span-5 flex flex-col order-3 lg:order-2">
               <div className="mb-8 border-b-2 border-slate-200 pb-6">
                 <div className="inline-block bg-green-50 text-green-700 text-[0.65rem] font-bold px-3 py-1 mb-4 uppercase tracking-widest rounded-full border border-green-200">
                   {product.category}
@@ -340,7 +340,7 @@ export default async function ProductPage({ params }) {
             </div>
 
             {/* Right Col: Sticky enquiry panel */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 order-2 lg:order-3">
               <div className="lg:sticky lg:top-28">
                 <ProductEnquiryForm productName={product.name} categoryName={categoryName} />
                 <p className="mt-4 text-[11px] leading-relaxed text-slate-500">

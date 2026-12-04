@@ -72,7 +72,7 @@ export default function StatsBar() {
               <div className="text-4xl md:text-5xl font-bold mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
+              <div className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-slate-600">
                 {stat.label}
               </div>
             </motion.div>
