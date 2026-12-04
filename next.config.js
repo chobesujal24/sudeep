@@ -2,6 +2,18 @@
 const nextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
+  // Demo previews only: proxy same-origin PostgREST calls to the local mock
+  // catalogue API. Active only when the server runs with DEMO_MOCK_REST=1;
+  // real deployments never set it and are unaffected.
+  async rewrites() {
+    if (process.env.DEMO_MOCK_REST !== "1") return [];
+    return [
+      {
+        source: "/rest/v1/:path*",
+        destination: "http://localhost:3211/rest/v1/:path*",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
