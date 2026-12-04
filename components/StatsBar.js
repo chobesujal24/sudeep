@@ -39,7 +39,7 @@ function AnimatedCounter({ target, suffix, duration = 2000 }) {
 
   return (
     <span ref={ref} className="tabular-nums text-green-700">
-      {reducedMotion ? target : count}
+      {(reducedMotion ? target : count).toLocaleString("en-IN")}
       {suffix}
     </span>
   );
