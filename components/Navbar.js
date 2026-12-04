@@ -1,17 +1,24 @@
 "use client";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
-import { phoneHref } from "@/lib/siteSettings.mjs";
+import { phoneHref, whatsappNumber } from "@/lib/siteSettings.mjs";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import useModalFocus from "./useModalFocus";
-import { Building2, BookOpen } from "lucide-react";
+import { Building2, BookOpen, BadgeCheck, Mail } from "lucide-react";
+import { Icons } from "./Icons";
 
 const navLinks = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact Us" },
+];
+
+const aboutLinks = [
+  { href: "/about", label: "Company Profile", description: "Heritage, vision, and team.", icon: Building2 },
+  { href: "/certifications", label: "Certifications", description: "ISO 9001:2015, BIS, MSME/Udyam.", icon: BadgeCheck },
+  { href: "/blog", label: "Blog", description: "Insights and technical articles.", icon: BookOpen },
 ];
 
 export default function Navbar() {
@@ -50,6 +57,41 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Utility contact bar — email, phone, WhatsApp (desktop) */}
+      <div className="hidden lg:block bg-slate-50 border-b border-slate-200">
+        <div
+          style={{ maxWidth: "1400px", margin: "0 auto", padding: "0 32px" }}
+          className="flex items-center justify-between gap-6 h-10"
+        >
+          <div className="flex items-center gap-6 text-xs text-slate-600">
+            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 font-medium hover:text-green-700 transition-colors">
+              <Mail className="w-3.5 h-3.5 text-green-700" strokeWidth={1.75} />
+              {site.email}
+            </a>
+            <a href={phoneHref(site.phone)} className="inline-flex items-center gap-1.5 font-semibold hover:text-green-700 transition-colors">
+              <Icons.Phone className="w-3.5 h-3.5 text-green-700" />
+              {site.phone}
+            </a>
+            <a
+              href={`https://wa.me/${whatsappNumber(site.whatsapp)}?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold hover:text-green-700 transition-colors"
+            >
+              <Icons.WhatsApp className="w-3.5 h-3.5 text-[#25d366]" />
+              WhatsApp us
+            </a>
+            <span className="text-slate-400 font-medium">Waluj MIDC, Aurangabad · Maharashtra</span>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-green-700 hover:text-green-900 transition-colors"
+          >
+            Request a Quote ➔
+          </Link>
+        </div>
+      </div>
+
       <nav
         className={`sticky top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 transition-shadow duration-300 ${
           scrolled ? "shadow-[0_2px_10px_rgba(0,0,0,0.04)]" : ""
@@ -82,31 +124,24 @@ export default function Navbar() {
             <div className="relative group h-full flex items-center">
               <Link
                 href="/about"
-                className={`text-[15px] font-semibold tracking-wide transition-colors h-full flex items-center gap-1 border-b-2 ${pathname.startsWith("/about") || pathname.startsWith("/blog") ? "text-green-700 border-green-600" : "text-slate-700 hover:text-green-700 border-transparent hover:border-green-600"}`}
+                className={`text-[15px] font-semibold tracking-wide transition-colors h-full flex items-center gap-1 border-b-2 ${pathname.startsWith("/about") || pathname.startsWith("/blog") || pathname.startsWith("/certifications") ? "text-green-700 border-green-600" : "text-slate-700 hover:text-green-700 border-transparent hover:border-green-600"}`}
               >
                 About Us <svg className="w-4 h-4 rotate-180 group-hover:rotate-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
               </Link>
               
               {/* Dropdown */}
               <div className="absolute top-[80px] left-0 w-[320px] bg-white border border-slate-200 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-300 transform origin-top -translate-y-2 group-hover:translate-y-0 p-3 flex flex-col gap-1">
-                <Link href="/about" className="group/item flex items-center gap-4 p-3 hover:bg-slate-50 transition-colors rounded-md border border-transparent hover:border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex shrink-0 items-center justify-center">
-                    <Building2 size={20} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h4 className="text-[0.85rem] font-bold text-slate-900 uppercase tracking-tight group-hover/item:text-green-700 transition-colors">Company Profile</h4>
-                    <p className="text-xs text-slate-500 mt-0.5">Heritage, vision, and team.</p>
-                  </div>
-                </Link>
-                <Link href="/blog" className="group/item flex items-center gap-4 p-3 hover:bg-slate-50 transition-colors rounded-md border border-transparent hover:border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex shrink-0 items-center justify-center">
-                    <BookOpen size={20} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h4 className="text-[0.85rem] font-bold text-slate-900 uppercase tracking-tight group-hover/item:text-green-700 transition-colors">Blog</h4>
-                    <p className="text-xs text-slate-500 mt-0.5">Insights and technical articles.</p>
-                  </div>
-                </Link>
+                {aboutLinks.map(({ href, label, description, icon: Icon }) => (
+                  <Link key={href} href={href} className={`group/item flex items-center gap-4 p-3 hover:bg-slate-50 transition-colors rounded-md border border-transparent hover:border-slate-100 ${pathname === href ? "bg-green-50/60" : ""}`}>
+                    <div className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex shrink-0 items-center justify-center">
+                      <Icon size={20} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h4 className="text-[0.85rem] font-bold text-slate-900 uppercase tracking-tight group-hover/item:text-green-700 transition-colors">{label}</h4>
+                      <p className="text-xs text-slate-500 mt-0.5">{description}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -225,7 +260,7 @@ export default function Navbar() {
           ))}
 
           <div className="mt-6 mb-2 px-4 text-xs font-bold uppercase tracking-wider text-slate-400">About Us</div>
-          {[ { href: "/about", label: "Company Profile" }, { href: "/blog", label: "Blog" } ].map((link) => (
+          {aboutLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -275,6 +310,23 @@ export default function Navbar() {
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Call Now
           </a>
+
+          <a
+            href={`https://wa.me/${whatsappNumber(site.whatsapp)}?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-none bg-[#25d366] text-white font-semibold hover:bg-[#1fb457] transition-colors"
+          >
+            <Icons.WhatsApp className="w-4 h-4" /> WhatsApp Us
+          </a>
+
+          <Link
+            href="/contact"
+            onClick={closeMobile}
+            className="mt-3 flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-none border border-slate-300 text-slate-800 font-semibold hover:border-green-700 hover:text-green-700 transition-colors"
+          >
+            Request a Quote
+          </Link>
         </div>
       </div>}
     </>

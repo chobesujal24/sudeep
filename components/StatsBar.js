@@ -9,10 +9,10 @@ import useReducedMotion from "./useReducedMotion";
  */
 
 const stats = [
-  { value: 500, suffix: "+", label: "CSR Work" },
-  { value: 500, suffix: "+", label: "LED Models" },
-  { value: 7, suffix: "+", label: "Years of Excellence" },
-  { text: "PAN India", label: "Projects Delivered" },
+  { value: 7, suffix: "+", label: "Years · Est. 2019, Waluj MIDC" },
+  { value: 10000, suffix: "+", label: "sq ft · In-house PCB assembly" },
+  { value: 20, suffix: "+", label: "PSUs served · BHEL, NTPC, Railways" },
+  { value: 48, suffix: "-hr", label: "Technical proposal on every enquiry" },
 ];
 
 function AnimatedCounter({ target, suffix, duration = 2000 }) {
@@ -70,9 +70,9 @@ export default function StatsBar() {
                 <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-px h-12 bg-slate-100" />
               )}
               <div className="text-4xl md:text-5xl font-bold mb-2" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                {stat.text || <AnimatedCounter target={stat.value} suffix={stat.suffix} />}
+                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">
                 {stat.label}
               </div>
             </motion.div>

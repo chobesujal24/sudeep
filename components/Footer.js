@@ -1,6 +1,6 @@
 "use client";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
-import { phoneHref } from "@/lib/siteSettings.mjs";
+import { phoneHref, whatsappNumber } from "@/lib/siteSettings.mjs";
 import Link from "next/link";
 import { Icons } from "./Icons";
 
@@ -22,6 +22,7 @@ const footerLinks = {
   support: [
     { href: "/contact", label: "Request a Quote" },
     { href: "/services", label: "OEM/ODM Manufacturing" },
+    { href: "/certifications", label: "Certifications & Test Reports" },
     { href: "/contact", label: "Customer Support" },
   ],
   seoPages: [
@@ -64,6 +65,17 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <Icons.Envelope className="w-4 h-4 text-green-700 shrink-0" />
                 <a href={`mailto:${site.email}`} className="text-slate-600 hover:text-green-800 transition-colors font-medium">{site.email}</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Icons.WhatsApp className="w-4 h-4 text-[#128C7E] shrink-0" />
+                <a
+                  href={`https://wa.me/${whatsappNumber(site.whatsapp)}?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-600 hover:text-green-800 transition-colors font-semibold tracking-wide"
+                >
+                  WhatsApp {site.phone}
+                </a>
               </div>
               <div className="flex flex-wrap gap-3 pt-2">
                 {["facebook", "instagram", "linkedin", "youtube"].filter((key) => site[key]).map((key) => <a key={key} href={site[key]} target="_blank" rel="noopener noreferrer" className="capitalize text-green-700 hover:underline">{key}</a>)}
@@ -117,10 +129,10 @@ export default function Footer() {
 
             {/* Quick CTA card */}
             <div className="mt-8 p-4 rounded-xl bg-white/60 backdrop-blur-sm border border-green-100">
-              <h5 className="text-sm font-bold text-green-900 mb-2">Get a Quote</h5>
-              <p className="text-xs text-slate-500 mb-3">Contact us for custom pricing on your infrastructure project.</p>
+              <h5 className="text-sm font-bold text-green-900 mb-2">Request a Quote</h5>
+              <p className="text-xs text-slate-500 mb-3">We acknowledge every enquiry within 24 hours and share a technical proposal in 48 hours.</p>
               <Link href="/contact" className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 transition-colors">
-                Contact Us →
+                Request a Quote →
               </Link>
             </div>
           </div>

@@ -1,33 +1,42 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { FileCheck, X } from "lucide-react";
 import { motion } from "framer-motion";
 import FAQ from "@/components/FAQ";
 import { supabase } from "@/lib/supabase";
-import useModalFocus from "./useModalFocus";
 
-const services = [
-  { image: "/main/wiki-LED_street_light.webp", title: "LED Street Lights", desc: "High-efficiency street lighting for urban & highway infrastructure.", link: "/led-light-manufacturer-aurangabad" },
-  { image: "/main/floodlight.webp", title: "LED Flood Lights", desc: "Powerful flood lighting for stadiums, warehouses, and industrial areas.", link: "/product" },
-  { image: "/main/highbay.webp", title: "LED HighBay Lights", desc: "Premium high-bay lighting for factories and large indoor spaces.", link: "/product" },
-  { image: "/main/solarled.webp", title: "Solar Street Lights", desc: "Self-sustained solar-powered street lighting for eco-friendly installations.", link: "/solar-street-light-manufacturer" },
-  { image: "/main/highmastclean.webp", title: "LED Highmast", desc: "Towering highmast lighting systems for highways and airports.", link: "/street-light-pole-manufacturer" },
-  { image: "/main/solarhighmast.webp", title: "Solar Highmast", desc: "Solar-powered highmast lighting for remote and off-grid locations.", link: "/solar-street-light-manufacturer" }
+/* One product grid, built from the live category list in Supabase.
+   `meta` adds the wattage / height range an engineering buyer scans for. */
+const categoryMeta = {
+  "led-street-light": { meta: "24W – 200W · IP66 · IS 10322 (Pt 5/Sec 3)" },
+  "led-flood-light": { meta: "50W – 1000W · IP65/66 · IS 10322 (Pt 5/Sec 5)" },
+  "led-high-bay-light": { meta: "80W – 250W · warehouses & plants" },
+  "solar-street-light": { meta: "All-in-one, integrated & split type" },
+  "high-mast-pole": { meta: "15 m – 35 m · raising & lowering" },
+  "octagonal-pole": { meta: "4 m – 12 m · hot-dip galvanised IS 4759" },
+  "conical-pole": { meta: "Swaged & conical · IS 2713 / IS 2062" },
+  "solar-high-mast": { meta: "Off-grid highmast for remote sites" },
+  "led-tube-light": { meta: "Retrofit tubes · BIS-licensed drivers" },
+  "stadium-mast": { meta: "Sports floodlighting masts & optics" },
+};
+
+/* Shown only if the category list cannot be loaded, so the section never renders empty. */
+const fallbackCategories = [
+  { slug: "led-street-light", name: "LED Street Lights", description: "Road and street lighting luminaires, 24W to 200W, IP66." },
+  { slug: "led-flood-light", name: "LED Flood Lights", description: "Area and facade floodlighting, 50W to 1000W." },
+  { slug: "led-high-bay-light", name: "LED Highbay Lights", description: "Warehouse and plant lighting, 80W to 250W." },
+  { slug: "solar-street-light", name: "Solar Street Lights", description: "All-in-one, integrated and split-type solar systems." },
+  { slug: "high-mast-pole", name: "High Mast Poles", description: "15 m to 35 m highmast with raising and lowering mechanism." },
+  { slug: "octagonal-pole", name: "Octagonal & Conical Poles", description: "Galvanised poles 4 m to 12 m for street lighting." },
 ];
 
-const featuredClients = [
+const clients = [
   { logo: "/iNDUSTRIES LOGO/BHEL.webp", name: "BHEL" },
   { logo: "/iNDUSTRIES LOGO/NTPC.webp", name: "NTPC" },
   { logo: "/iNDUSTRIES LOGO/RAIL.webp", name: "Indian Railways" },
   { logo: "/iNDUSTRIES LOGO/ongc.webp", name: "ONGC" },
   { logo: "/iNDUSTRIES LOGO/gail.webp", name: "GAIL" },
   { logo: "/iNDUSTRIES LOGO/image (5).webp", name: "SAIL" },
-];
-
-const allClients = [
-  ...featuredClients,
   { logo: "/iNDUSTRIES LOGO/IRCTC.webp", name: "IRCTC" },
   { logo: "/iNDUSTRIES LOGO/RVNL.webp", name: "RVNL" },
   { logo: "/iNDUSTRIES LOGO/nalco.webp", name: "NALCO" },
@@ -45,23 +54,18 @@ const allClients = [
   { logo: "/iNDUSTRIES LOGO/image (15).webp", name: "IIT ISM Dhanbad" },
 ];
 
+const credentials = [
+  { label: "ISO 9001:2015", value: "Cert. KDACQ202404085 · KVQA", href: "/certifications/ISO CERTIFICATE.pdf" },
+  { label: "BIS — Street Lights", value: "Licence R-71015989", href: "/certifications/BIS CERTIFICATE SUDEEP STREET LIGHT.pdf" },
+  { label: "BIS — Flood Lights", value: "Licence R-71029483", href: "/certifications/BIS CERTIFICATE SUDEEP Flood Light.pdf" },
+  { label: "BIS — Highbay", value: "Licence R-71028037", href: "/certifications/BIS CERTIFICATE SUDEEP HIBAY LIGHTS.pdf" },
+  { label: "BIS — LED Drivers", value: "Licence R-71029130", href: "/certifications/BIS CERTIFICATE SUDEEP LED DRIVER .pdf" },
+];
+
 export default function HomeContent() {
   const [categories, setCategories] = useState([]);
   const [categoryStatus, setCategoryStatus] = useState("loading");
   const [categoryRetry, setCategoryRetry] = useState(0);
-  const [showAllClients, setShowAllClients] = useState(false);
-  const clientsPanel = useRef(null);
-  useModalFocus(showAllClients, clientsPanel, () => setShowAllClients(false));
-
-  const OFFICIAL_DOCUMENTS = [
-    { file: "BIS CERTIFICATE SUDEEP Flood Light.pdf", title: "BIS Certificate — Flood Lights" },
-    { file: "BIS CERTIFICATE SUDEEP HIBAY LIGHTS.pdf", title: "BIS Certificate — Highbay" },
-    { file: "BIS CERTIFICATE SUDEEP LED DRIVER .pdf", title: "BIS Certificate — LED Driver" },
-    { file: "BIS CERTIFICATE SUDEEP STREET LIGHT.pdf", title: "BIS Certificate — Street Light" },
-    { file: "ISO CERTIFICATE.pdf", title: "ISO 9001:2015 Certificate" },
-    { file: "SUDEEP BIFMA.pdf", title: "BIFMA Standards Compliance" },
-    { file: "TRADEMARK CERTIFICATE.pdf", title: "Trademark Registration" },
-  ];
 
   useEffect(() => {
     let active = true;
@@ -86,243 +90,173 @@ export default function HomeContent() {
     return () => { active = false; };
   }, [categoryRetry]);
 
-  // Duplicate for infinite scroll
-  const marqueeClients = [...allClients, ...allClients];
+  const shownCategories = categoryStatus === "success" && categories.length > 0 ? categories : fallbackCategories;
 
   return (
     <>
-      {/* ═══ PRODUCT RANGE ═══ */}
+      {/* ═══ PRODUCT RANGE (single grid) ═══ */}
       <section className="py-20 md:py-28 bg-white" id="products" aria-label="Product range">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div 
-            className="text-center mb-16"
+          <motion.div
+            className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-4 block">What We Build</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Our Product Range</h2>
-            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-              Engineered for high-performance infrastructure across India.
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Product Range &amp; Wattages</h2>
+            <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+              Every family below is manufactured in-house at Waluj MIDC — PCB assembly, potting,
+              ageing and photometric testing on the same line. Open a family for the full model list and datasheets.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {services.map((s, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
+            {shownCategories.map((cat, idx) => (
+              <motion.div
+                key={cat.id || cat.slug}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
               >
-                <div className="group bg-white rounded-2xl border border-slate-100 hover:border-green-200 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 overflow-hidden">
-                  <div className="aspect-[4/3] bg-slate-50 flex items-center justify-center p-6 overflow-hidden">
-                    <img src={s.image} alt={s.title} className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <Link href={`/product/${cat.slug}`} className="group block bg-white rounded-xl border border-slate-100 hover:border-green-200 hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1 flex flex-col h-full">
+                  <div className="aspect-[4/3] bg-slate-50 p-4 flex items-center justify-center relative">
+                    <img
+                      src={cat.image || "/placeholder-image.svg"}
+                      alt={cat.name}
+                      className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 mix-blend-multiply"
+                      loading="lazy"
+                      onError={(e) => { if (e.currentTarget.src !== "/placeholder-image.svg") e.currentTarget.src = "/placeholder-image.svg"; }}
+                    />
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-semibold text-lg text-slate-900 mb-2">{s.title}</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed mb-4">{s.desc}</p>
-                    <Link href={s.link} className="text-sm font-semibold text-green-600 hover:text-green-700 transition-colors inline-flex items-center gap-1.5 group/link">
-                      View Details <span className="group-hover/link:translate-x-0.5 transition-transform">→</span>
-                    </Link>
+                  <div className="p-4 bg-white flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-semibold text-sm md:text-base text-slate-900 mb-1 group-hover:text-green-700 transition-colors line-clamp-1">
+                        {cat.name}
+                      </h3>
+                      <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 mb-2">
+                        {categoryMeta[cat.slug]?.meta || cat.description || "View details and specifications"}
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold text-green-600 inline-flex items-center gap-1">
+                      View <span className="hidden sm:inline">Models &amp; Specs</span> <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+                    </span>
                   </div>
-                </div>
+                </Link>
               </motion.div>
             ))}
           </div>
 
+          {categoryStatus === "error" && (
+            <div role="status" className="mt-6 flex flex-col items-center gap-2">
+              <span className="text-slate-500 text-sm">Showing our standard range — live catalogue temporarily unavailable.</span>
+              <button type="button" onClick={() => setCategoryRetry((count) => count + 1)} className="text-green-700 font-semibold underline text-sm">Reload live catalogue</button>
+            </div>
+          )}
+
           <div className="text-center mt-12">
-            <Link href="/product" className="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 text-white text-sm font-semibold rounded-full hover:bg-slate-800 transition-colors">
+            <Link href="/product" className="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 text-white text-sm font-semibold rounded-full hover:bg-slate-800 transition-colors no-underline">
               Browse All Products <span>→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ═══ CATEGORIES ═══ */}
-      <section className="py-20 md:py-28 bg-slate-50" id="categories" aria-label="Product categories">
+      {/* ═══ CLIENTS — static logo grid ═══ */}
+      <section className="py-20 md:py-28 bg-slate-50" id="clients" aria-label="Clients">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-4 block">Product Lines</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Categories</h2>
-            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-              Explore our dynamic product categories.
-            </p>
-          </motion.div>
- 
-          {categoryStatus === "success" && categories.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
-              {categories.map((cat, idx) => (
-                <motion.div
-                  key={cat.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.04 }}
-                >
-                  <Link href={`/product/${cat.slug}`} className="group block bg-white rounded-xl border border-slate-100 hover:border-green-200 hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1 flex flex-col">
-                    <div className="aspect-[4/3] bg-slate-50 p-4 flex items-center justify-center relative">
-                      <img 
-                        src={cat.image || "/placeholder-image.svg"}
-                        alt={cat.name} 
-                        className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 mix-blend-multiply" 
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="p-4 bg-white flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-semibold text-sm md:text-base text-slate-900 mb-1 group-hover:text-green-700 transition-colors line-clamp-1">
-                          {cat.name}
-                        </h3>
-                        <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 mb-3">
-                          {cat.description || "View details and specifications"}
-                        </p>
-                      </div>
-                      <span className="text-xs font-semibold text-green-600 inline-flex items-center gap-1">
-                        View <span className="hidden sm:inline">Specifications</span> <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          ) : (
-            <div role="status" className="min-h-[200px] flex flex-col gap-3 items-center justify-center bg-white rounded-2xl border border-slate-100">
-              <span className="text-slate-500 font-medium text-sm">
-                {categoryStatus === "loading" ? "Loading categories..." : categoryStatus === "error" ? "Categories are temporarily unavailable." : "No categories available yet."}
-              </span>
-              {categoryStatus === "error" && (
-                <button type="button" onClick={() => setCategoryRetry((count) => count + 1)} className="text-green-700 font-semibold underline">Try again</button>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ═══ TRUSTED CLIENTS — Infinite Marquee ═══ */}
-      <section className="py-20 md:py-28 bg-white" id="clients" aria-label="Trusted clients">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div 
-            className="text-center mb-16"
+          <motion.div
+            className="text-center mb-14"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-4 block">Our Clients</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Trusted by India&apos;s Leading Institutions</h2>
-            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-              Powering infrastructure for government and private sector organizations nationwide.
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+              {clients.length} PSUs &amp; Government Buyers
+            </h2>
+            <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+              Central PSUs, railways, defence undertakings, shipyards and municipal bodies source lighting
+              from our Waluj MIDC plant. Work-completion references for any logo below are shared on request.
             </p>
           </motion.div>
 
-          {/* Infinite scrolling logo marquee */}
-          <div className="logo-scroll-container mb-10">
-            <div className="logo-scroll-track">
-              {marqueeClients.map((client, i) => (
-                <div key={i} className="flex-none w-28 md:w-36 mx-3 md:mx-4 bg-slate-50 rounded-xl p-4 md:p-5 flex flex-col items-center justify-center gap-3 hover:bg-white hover:shadow-md transition-all duration-300 aspect-square">
-                  <img src={client.logo} alt={client.name} className="w-12 md:w-16 h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition-all duration-300" loading="lazy" />
-                  <span className="text-slate-500 text-[9px] md:text-[10px] font-semibold uppercase tracking-wider text-center">{client.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-3 md:gap-4 list-none m-0 p-0">
+            {clients.map((client, i) => (
+              <li key={client.name} className="bg-white rounded-xl border border-slate-100 p-3 md:p-4 flex flex-col items-center justify-center gap-2.5 aspect-square hover:shadow-md hover:border-green-200 transition-all duration-300">
+                <img
+                  src={client.logo}
+                  alt={`${client.name} logo`}
+                  className="w-10 md:w-14 h-10 md:h-14 object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                  loading="lazy"
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                />
+                <span className="text-slate-600 text-[9px] md:text-[10px] font-semibold uppercase tracking-wider text-center leading-tight">{client.name}</span>
+              </li>
+            ))}
+          </ul>
 
-          <div className="text-center">
-            <button onClick={() => setShowAllClients(true)} className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-green-600 border border-green-200 rounded-full hover:bg-green-50 transition-all">
-              View All {allClients.length} Clients →
-            </button>
-          </div>
+          <p className="mt-8 text-center text-sm text-slate-500">
+            Need a reference from your sector?{" "}
+            <Link href="/contact" className="text-green-700 font-semibold hover:underline">Request a Quote</Link>{" "}
+            and we will share matching project details with your enquiry.
+          </p>
+        </div>
+      </section>
 
-          {/* ═══ CERTIFICATIONS ═══ */}
-          <div className="mt-24">
-            <motion.div 
-              className="text-center mb-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-4 block">Compliance</span>
-              <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight mb-3">Accreditation &amp; Certifications</h3>
-              <p className="text-slate-500 text-sm md:text-base max-w-lg mx-auto">Industrial-grade certifications for mission-critical infrastructure.</p>
-            </motion.div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {OFFICIAL_DOCUMENTS.map((doc, i) => (
-                <a 
-                  key={i} 
-                  href={`/certifications/${doc.file}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-5 bg-slate-50 rounded-xl hover:bg-white hover:shadow-md border border-transparent hover:border-green-100 transition-all duration-300"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center text-green-600 shrink-0 group-hover:bg-green-600 group-hover:text-white transition-all duration-300">
-                    <FileCheck size={20} strokeWidth={1.5} />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-semibold text-slate-900 group-hover:text-green-700 transition-colors truncate">{doc.title}</h4>
-                    <p className="text-[11px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">View PDF →</p>
-                  </div>
-                </a>
-              ))}
+      {/* ═══ CREDENTIALS BAND ═══ */}
+      <section className="py-16 bg-white border-y border-slate-100" aria-label="Certifications">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-3 block">Compliance</span>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Certificate &amp; Licence Numbers</h2>
             </div>
+            <Link href="/certifications" className="text-sm font-bold text-green-700 hover:text-green-900 transition-colors no-underline">
+              View all certificates &amp; scopes →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {credentials.map((c, i) => (
+              <a
+                key={i}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block bg-slate-50 rounded-xl border border-slate-100 p-5 hover:bg-white hover:border-green-200 hover:shadow-md transition-all duration-300 no-underline"
+              >
+                <div className="text-[11px] font-bold uppercase tracking-wider text-green-700 mb-1.5">{c.label}</div>
+                <div className="font-mono text-sm font-semibold text-slate-800 mb-2">{c.value}</div>
+                <div className="text-[11px] text-slate-500 font-medium group-hover:text-green-700 transition-colors">Open PDF →</div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── All Clients Modal ── */}
-      {showAllClients && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setShowAllClients(false)} />
-          <div ref={clientsPanel} role="dialog" aria-modal="true" aria-labelledby="clients-title" className="relative bg-white rounded-2xl w-full max-w-4xl max-h-[85vh] shadow-2xl flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-slate-100">
-              <div>
-                <h3 id="clients-title" className="text-xl font-bold text-slate-900">Our Clients</h3>
-                <p className="text-sm text-slate-500 mt-1">{allClients.length} organizations trust Sudeep Engineers</p>
-              </div>
-              <button 
-                onClick={() => setShowAllClients(false)} aria-label="Close clients dialog"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 transition-colors"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="p-6 overflow-y-auto" style={{ maxHeight: "calc(85vh - 85px)" }}>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {allClients.map((client, i) => (
-                  <div 
-                    key={i} 
-                    className="bg-slate-50 rounded-xl p-4 flex flex-col items-center justify-center gap-3 hover:bg-white hover:shadow-md transition-all h-[120px]"
-                  >
-                    <img src={client.logo} alt={client.name} className="w-14 h-14 object-contain" />
-                    <span className="text-slate-600 text-[10px] font-semibold uppercase tracking-wider text-center">{client.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ═══ TESTIMONIALS & FAQ ═══ */}
+      {/* ═══ FAQ ═══ */}
       <section className="py-20 md:py-28 bg-slate-50" aria-label="Project support and FAQ">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
           <div>
             <div className="mb-8">
               <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-green-600 mb-3 block">Our Approach</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Built for Your Project</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Built for Your Tender</h2>
             </div>
             <div className="bg-white rounded-2xl border border-slate-100 p-6 md:p-8">
-              <p className="text-slate-600 leading-relaxed">Tell us about your lighting or solar requirements, and our team can help you explore the right solution.</p>
-              <Link href="/contact" className="inline-flex mt-6 font-semibold text-green-700 underline">Discuss your project →</Link>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                Send the tender specification, BOQ or a drawing. We acknowledge every enquiry within 24 hours
+                and return a technical proposal — wattage, lumen output, pole height, pole spacing and
+                compliance documents — within 48 hours.
+              </p>
+              <ul className="space-y-2 text-sm text-slate-600 mb-6">
+                <li className="flex gap-2"><span className="text-green-700 font-bold">✓</span> Datasheets and BIS licences attached with every proposal</li>
+                <li className="flex gap-2"><span className="text-green-700 font-bold">✓</span> OEM / ODM builds against your specification</li>
+                <li className="flex gap-2"><span className="text-green-700 font-bold">✓</span> GeM, MSME and GST documentation ready for vendor registration</li>
+              </ul>
+              <Link href="/contact" className="btn-primary no-underline">Request a Quote</Link>
             </div>
           </div>
           <div>

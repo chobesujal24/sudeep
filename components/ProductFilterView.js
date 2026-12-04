@@ -76,7 +76,8 @@ export default function ProductFilterView({ products, dbCatMap, basePath }) {
               <div className="relative h-56 bg-white overflow-hidden flex items-center justify-center p-4">
                 {product.images?.[0] ? (
                   <ProductImage
-                    src={product.images[0]} 
+                    src={product.images?.[0] || "/placeholder-image.svg"}
+                    fallbackSrc="/placeholder-image.svg"
                     alt={product.name}
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     unoptimized

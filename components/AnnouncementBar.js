@@ -1,8 +1,9 @@
 "use client";
 
 /*
- * AnnouncementBar — Clean scrolling trust badge ticker.
- * Shows certifications and trust signals.
+ * AnnouncementBar — Static trust badge strip.
+ * Replaces the continuous marquee: no duplication for screen readers,
+ * no motion, compact single row on mobile.
  */
 
 const announcements = [
@@ -16,21 +17,19 @@ const announcements = [
 ];
 
 export default function AnnouncementBar() {
-  const items = [...announcements, ...announcements];
-
   return (
-    <div className="announcement-bar relative z-[60] h-8 flex items-center" aria-label="Company announcements">
-      <div className="marquee-track">
-        {items.map((text, i) => (
-          <span
+    <div className="announcement-bar relative z-[60] min-h-8 flex items-center justify-center px-4 py-1.5" aria-label="Company announcements">
+      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 list-none m-0 p-0">
+        {announcements.map((text, i) => (
+          <li
             key={i}
-            className="inline-flex items-center gap-2.5 px-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-green-200/80 whitespace-nowrap"
+            className={`inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-green-200/90 whitespace-nowrap ${i > 2 ? "hidden md:inline-flex" : ""}`}
           >
-            <span className="w-1 h-1 rounded-full bg-green-400/50 shrink-0" />
+            <span className="w-1 h-1 rounded-full bg-green-400/70 shrink-0" aria-hidden="true" />
             {text}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

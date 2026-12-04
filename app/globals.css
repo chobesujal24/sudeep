@@ -14,8 +14,10 @@
   --color-primary-light: #DCFCE7;
   --color-accent: #15803d;
   --color-accent-glow: rgba(21, 128, 61, 0.4);
+  --color-highlight: #B45309;
+  --color-highlight-bg: #FEF3C7;
   --color-text-secondary: #475569;
-  --color-text-muted: #64748B;
+  --color-text-muted: #475569;
   --color-border: #E2E8F0;
   --color-border-accent: #CBD5E1;
   --font-heading: 'Montserrat', sans-serif;
@@ -88,7 +90,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ========================================
-   ANNOUNCEMENT MARQUEE BAR
+   ANNOUNCEMENT BAR — Static badge strip
    ======================================== */
 
 .announcement-bar {
@@ -97,40 +99,10 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
 }
 
-.announcement-bar::before,
-.announcement-bar::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 60px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.announcement-bar::before {
-  left: 0;
-  background: linear-gradient(90deg, #064E3B, transparent);
-}
-
-.announcement-bar::after {
-  right: 0;
-  background: linear-gradient(-90deg, #064E3B, transparent);
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
+/* Legacy marquee classes kept for backwards compatibility; now static. */
 .marquee-track {
   display: flex;
-  animation: marquee 40s linear infinite;
   width: max-content;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
 }
 
 /* ========================================

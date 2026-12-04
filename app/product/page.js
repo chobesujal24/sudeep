@@ -114,6 +114,7 @@ export default async function ProductCategories() {
                   <div className="relative h-[280px] w-full border-b border-slate-100 p-6 flex items-center justify-center bg-white overflow-hidden">
                     <ProductImage
                       src={cat.image || "/placeholder-image.svg"}
+                      fallbackSrc="/placeholder-image.svg"
                       alt={cat.name} 
                       className="object-contain p-6" 
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -163,7 +164,7 @@ export default async function ProductCategories() {
             </p>
           </div>
           <Link href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-800 font-bold uppercase tracking-widest hover:bg-slate-100 transition-colors border max-w-max shrink-0">
-            Request Engineering Specs ➔
+            Request a Quote ➔
           </Link>
         </div>
       </section>

@@ -19,6 +19,12 @@ const industries = [
     title: "Construction & Real Estate",
     desc: "Complete lighting and solar infrastructure solutions for residential, commercial, and industrial construction projects across India.",
     services: ["Commercial LED Lighting", "Solar Power Infrastructure", "Highmast Area Lighting", "Security Parameter Lighting"],
+    products: [
+      { href: "/product/led-flood-light", label: "LED Flood Lights" },
+      { href: "/product/led-high-bay-light", label: "LED Highbay Lights" },
+      { href: "/product/octagonal-pole", label: "Octagonal Poles" },
+    ],
+    reference: "Typical buyers: developers, township infrastructure contractors, EPC firms.",
     image: "/main/industry-construction.webp"
   },
   {
@@ -26,6 +32,12 @@ const industries = [
     title: "Highways & Infrastructure",
     desc: "Heavy-duty engineered lighting for infrastructure development including highways, flyovers, and public utility projects. Trusted by agencies and contractors.",
     services: ["LED Street Lighting systems", "Octagonal Poles", "Solar Street Lights", "Smart City Lighting"],
+    products: [
+      { href: "/product/led-street-light", label: "LED Street Lights 24–200W" },
+      { href: "/product/high-mast-pole", label: "High Mast Poles 15–35 m" },
+      { href: "/product/solar-street-light", label: "Solar Street Lights" },
+    ],
+    reference: "Supplied through NH contractors, state PWDs and smart-city SPVs.",
     image: "/main/industry-highways.webp"
   },
   {
@@ -33,6 +45,12 @@ const industries = [
     title: "Industrial Plants",
     desc: "Custom LED lighting and solar solutions for industrial facilities. We supply robust, IP66 rated fixtures to keep production lines bright and energy efficient.",
     services: ["LED High Bay Lights", "Industrial Flood Lights", "Solar Roof Installations", "Warehouse Lighting"],
+    products: [
+      { href: "/product/led-high-bay-light", label: "LED Highbay 80–250W" },
+      { href: "/product/led-flood-light", label: "LED Flood Lights" },
+      { href: "/product/led-tube-light", label: "Retrofit Tube Lights" },
+    ],
+    reference: "MIDC plants, steel, cement, auto and process industries.",
     image: "/main/industry-plants.webp"
   },
   {
@@ -40,6 +58,12 @@ const industries = [
     title: "Sports & Stadiums",
     desc: "Precision illumination for professional sporting arenas and community grounds. Engineered to deliver uniform lux levels without glare.",
     services: ["Stadium Flood Lights", "Highmast Lifting Carriages", "Sports Complex Lighting", "Auditorium Lighting"],
+    products: [
+      { href: "/product/led-flood-light", label: "Stadium Flood Lights" },
+      { href: "/product/stadium-mast", label: "Stadium Masts & Optics" },
+      { href: "/product/high-mast-pole", label: "High Mast Poles" },
+    ],
+    reference: "District sports complexes, club grounds and university campuses.",
     image: "/main/industry-stadium.webp"
   },
   {
@@ -47,7 +71,26 @@ const industries = [
     title: "Government & Municipal",
     desc: "As an MSME registered company, we deliver large-scale lighting and solar infrastructure for municipal and state government smart-city initiatives.",
     services: ["Smart City LED Networks", "Public Parks & Post Tops", "Government Building Solar", "Street Light Installation"],
+    products: [
+      { href: "/product/led-street-light", label: "LED Street Lights" },
+      { href: "/product/solar-street-light", label: "Solar Street Lights" },
+      { href: "/product/conical-pole", label: "Conical & Decorative Poles" },
+    ],
+    reference: "GeM-listed; MSME/Udyam registered for tender preference.",
     image: "/main/industry-government.webp"
+  },
+  {
+    icon: <Landmark color="currentColor" size={48} />,
+    title: "Railways, Ports & Defence",
+    desc: "Yards, platforms, aprons and perimeter lighting for organisations where documentation matters as much as the fixture: RVNL and IRCTC station works, Goa and Cochin shipyard aprons, and defence undertakings such as HAL, BEL and Munitions India.",
+    services: ["Platform & yard flood lighting", "Perimeter and security lighting", "Highmast with raising-lowering carriage", "Solar lighting for remote sections"],
+    products: [
+      { href: "/product/led-flood-light", label: "LED Flood Lights 50–1000W" },
+      { href: "/product/high-mast-pole", label: "High Mast Poles" },
+      { href: "/product/solar-high-mast", label: "Solar Highmast" },
+    ],
+    reference: "PSU and defence clients: RVNL, IRCTC, Goa Shipyard, Cochin Shipyard, HAL, BEL.",
+    image: "/main/industry-highways.webp"
   },
 ];
 
@@ -97,7 +140,7 @@ export default function IndustriesPage() {
           </h1>
           <p className="text-[color:var(--color-text-secondary)] text-lg max-w-[600px]"
             style={{ animation: "fade-in-up 0.6s ease 0.1s forwards", opacity: 0 }}>
-            Delivering elite LED lighting and Solar solutions across diverse industrial sectors.
+            Six sectors, one factory: every fixture below is built, aged and photometrically tested at our Waluj MIDC plant before it reaches your site.
           </p>
         </div>
       </section>
@@ -123,9 +166,25 @@ export default function IndustriesPage() {
                     </li>
                   ))}
                 </ul>
+                {ind.products && (
+                  <>
+                    <h3 className="font-heading font-semibold text-base mb-3">Products for this sector</h3>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {ind.products.map((pr, i) => (
+                        <Link key={i} href={pr.href}
+                          className="text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg-card)] text-[color:var(--color-text-secondary)] hover:border-green-600 hover:text-green-700 transition-colors no-underline">
+                          {pr.label} →
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+                {ind.reference && (
+                  <p className="text-xs text-[color:var(--color-text-muted)] mb-6">{ind.reference}</p>
+                )}
                 <Link href="/contact"
                   className="inline-flex px-6 py-3 rounded-md bg-gradient-to-r from-green-600 to-green-700 text-[color:var(--color-foreground)] font-semibold hover:-translate-y-0.5 transition-all no-underline text-sm">
-                  Enquire for {ind.title} →
+                  Request a Quote →
                 </Link>
               </div>
               <div className={`animate-on-scroll delay-2 ${idx % 2 !== 0 ? "lg:order-1" : ""}`}>
@@ -152,13 +211,21 @@ export default function IndustriesPage() {
             <h2 className="text-[clamp(1.5rem,3vw,2.25rem)] font-heading font-bold text-[#FFFFFF] mb-4 relative z-10">
               Your Industry, Our Expertise
             </h2>
-            <p className="text-[#FFFFFF]/90 text-[1.05rem] mb-8 max-w-[500px] mx-auto relative z-10">
-              Whatever your industry, we have the manufacturing capabilities to light it up.
+            <p className="text-[#FFFFFF]/90 text-[1.05rem] mb-8 max-w-[560px] mx-auto relative z-10">
+              Tell us the site, the lux level and the deadline. We acknowledge every enquiry within 24 hours
+              and return a technical proposal with datasheets in 48 hours.
             </p>
-            <Link href="/contact"
-              className="relative z-10 inline-flex px-8 py-3.5 rounded-md bg-[#15803d] text-[#0F172A] font-bold hover:opacity-90 transition-all no-underline">
-              Discuss Your Project →
-            </Link>
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-4">
+              <Link href="/contact"
+                className="inline-flex px-8 py-3.5 rounded-full bg-white text-green-800 font-bold hover:bg-green-50 transition-all no-underline">
+                Request a Quote
+              </Link>
+              <a href="https://wa.me/919922996236?text=Hello%2C%20I%20need%20lighting%20for%20a%20project"
+                target="_blank" rel="noopener noreferrer"
+                className="inline-flex px-8 py-3.5 rounded-full border-2 border-white/70 text-white font-bold hover:bg-white/10 transition-all no-underline">
+                Call / WhatsApp +91 99229 96236
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -20,6 +20,7 @@ export default function ImageGallery({ images = [], productName }) {
       <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-white border border-[color:var(--color-border)] group">
         <ProductImage
           src={mainImage}
+          fallbackSrc="/placeholder-image.svg"
           alt={productName}
           unoptimized
           sizes="(max-width: 1024px) 100vw, 42vw"
@@ -46,6 +47,7 @@ export default function ImageGallery({ images = [], productName }) {
             >
               <ProductImage
                 src={img}
+                fallbackSrc="/placeholder-image.svg"
                 alt=""
                 sizes="80px"
                 unoptimized

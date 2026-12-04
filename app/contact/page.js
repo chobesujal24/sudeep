@@ -138,7 +138,7 @@ export default async function ContactPage() {
             <div className="animate-on-scroll">
               <h2 className="font-heading font-bold text-2xl mb-2">Send Us a Message</h2>
               <p className="text-[color:var(--color-text-secondary)] text-sm mb-6">
-                Fill out the form below and we&apos;ll get back to you within 24 hours.
+                Every enquiry is acknowledged within 24 hours; a technical proposal with datasheets and compliance documents follows within 48 hours.
               </p>
               <ContactForm />
             </div>

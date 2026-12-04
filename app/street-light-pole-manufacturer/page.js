@@ -75,7 +75,7 @@ export default function PolesManufacturer() {
                   </div>
                 </div>
                 <div className="border-t border-slate-200 px-6 py-3 bg-white">
-                  <Link href="/contact" className="text-green-700 text-sm font-semibold no-underline hover:text-green-600">Get Quote →</Link>
+                  <Link href="/contact" className="text-green-700 text-sm font-semibold no-underline hover:text-green-600">Request a Quote →</Link>
                 </div>
               </div>
             ))}
