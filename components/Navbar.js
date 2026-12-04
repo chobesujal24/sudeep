@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import useModalFocus from "./useModalFocus";
-import { Building2, BookOpen, BadgeCheck, Mail } from "lucide-react";
+import { Building2, BookOpen, BadgeCheck } from "lucide-react";
 import { Icons } from "./Icons";
 
 const navLinks = [
@@ -57,41 +57,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Utility contact bar — email, phone, WhatsApp (desktop) */}
-      <div className="hidden lg:block bg-slate-50 border-b border-slate-200">
-        <div
-          style={{ maxWidth: "1400px", margin: "0 auto", padding: "0 32px" }}
-          className="flex items-center justify-between gap-6 h-10"
-        >
-          <div className="flex items-center gap-6 text-xs text-slate-600">
-            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-1.5 font-medium hover:text-green-700 transition-colors">
-              <Mail className="w-3.5 h-3.5 text-green-700" strokeWidth={1.75} />
-              {site.email}
-            </a>
-            <a href={phoneHref(site.phone)} className="inline-flex items-center gap-1.5 font-semibold hover:text-green-700 transition-colors">
-              <Icons.Phone className="w-3.5 h-3.5 text-green-700" />
-              {site.phone}
-            </a>
-            <a
-              href={`https://wa.me/${whatsappNumber(site.whatsapp)}?text=Hello%2C%20I%20need%20a%20quote%20for%20LED%20lighting`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold hover:text-green-700 transition-colors"
-            >
-              <Icons.WhatsApp className="w-3.5 h-3.5 text-[#25d366]" />
-              WhatsApp us
-            </a>
-            <span className="text-slate-400 font-medium">Waluj MIDC, Aurangabad · Maharashtra</span>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-green-700 hover:text-green-900 transition-colors"
-          >
-            Request a Quote ➔
-          </Link>
-        </div>
-      </div>
-
       <nav
         className={`sticky top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 transition-shadow duration-300 ${
           scrolled ? "shadow-[0_2px_10px_rgba(0,0,0,0.04)]" : ""
@@ -203,6 +168,13 @@ export default function Navbar() {
                 <a href={phoneHref(site.phone)} className="text-sm font-bold text-slate-800 hover:text-green-600 transition-colors">{site.phone}</a>
               </div>
             </div>
+
+            <Link
+              href="/contact"
+              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-700 text-white text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-green-800 transition-colors no-underline shadow-sm"
+            >
+              Request a Quote
+            </Link>
 
             {/* Mobile Toggle */}
             <button
