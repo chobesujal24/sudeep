@@ -1,6 +1,6 @@
 "use client";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
-import { phoneHref } from "@/lib/siteSettings.mjs";
+import { phoneHref, phoneNumbers } from "@/lib/siteSettings.mjs";
 import Link from "next/link";
 import { Icons } from "./Icons";
 
@@ -57,9 +57,13 @@ export default function Footer() {
                 <Icons.Location className="w-4 h-4 text-green-700 shrink-0 mt-0.5" />
                 <span className="text-slate-600 font-medium">{site.address}</span>
               </div>
-              <div className="flex items-center gap-3">
-                <Icons.Phone className="w-4 h-4 text-green-700 shrink-0" />
-                <a href={phoneHref(site.phone)} className="text-slate-600 hover:text-green-800 transition-colors font-semibold tracking-wide">{site.phone}</a>
+              <div className="flex items-start gap-3">
+                <Icons.Phone className="w-4 h-4 text-green-700 shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  {phoneNumbers(site).map((number) => (
+                    <a key={number} href={phoneHref(number)} className="text-slate-600 hover:text-green-800 transition-colors font-semibold tracking-wide">{number}</a>
+                  ))}
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <Icons.Envelope className="w-4 h-4 text-green-700 shrink-0" />

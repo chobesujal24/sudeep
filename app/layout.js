@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import { getSiteSettings, getSettings } from "@/lib/getSiteSettings";
-import { safeWebUrl } from "@/lib/siteSettings.mjs";
+import { phoneNumbers, safeWebUrl } from "@/lib/siteSettings.mjs";
 import { jsonForHtml } from "@/lib/sanitizeBlogHtml.mjs";
 
 const baseMetadata = {
@@ -142,6 +142,7 @@ export async function generateMetadata() {
 
 export default async function RootLayout({ children }) {
   const site = await getSiteSettings();
+  const numbers = phoneNumbers(site);
   return (
     <html lang="en">
       <head>
@@ -167,6 +168,11 @@ export default async function RootLayout({ children }) {
               logo: "https://sudeepengineers.com/logo.png",
               image: "https://sudeepengineers.com/logo.png",
               telephone: site.phone,
+              contactPoint: numbers.map((number) => ({
+                "@type": "ContactPoint",
+                telephone: number,
+                contactType: "sales",
+              })),
               email: site.email,
               foundingDate: "2019",
               numberOfEmployees: { "@type": "QuantitativeValue", minValue: 50, maxValue: 200 },
@@ -236,6 +242,11 @@ export default async function RootLayout({ children }) {
               name: "Sudeep Engineers",
               image: "https://sudeepengineers.com/logo.png",
               telephone: site.phone,
+              contactPoint: numbers.map((number) => ({
+                "@type": "ContactPoint",
+                telephone: number,
+                contactType: "sales",
+              })),
               email: site.email,
               priceRange: "$$",
               address: {

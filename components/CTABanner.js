@@ -1,6 +1,6 @@
 "use client";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
-import { phoneHref } from "@/lib/siteSettings.mjs";
+import { phoneHref, phoneNumbers } from "@/lib/siteSettings.mjs";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 
@@ -38,10 +38,15 @@ export default function CTABanner() {
         </div>
 
         {/* Direct contact */}
-        <div className="mt-8 flex items-center justify-center gap-2 text-slate-500 text-sm">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-slate-500 text-sm">
           <Phone size={14} className="text-green-400" />
           <span>Or call:</span>
-          <a href={phoneHref(site.phone)} className="font-semibold text-white hover:text-green-400 transition-colors">{site.phone}</a>
+          {phoneNumbers(site).map((number, index) => (
+            <span key={number} className="inline-flex items-center gap-2">
+              {index > 0 && <span aria-hidden="true">/</span>}
+              <a href={phoneHref(number)} className="font-semibold text-white hover:text-green-400 transition-colors">{number}</a>
+            </span>
+          ))}
         </div>
       </div>
     </section>

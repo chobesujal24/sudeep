@@ -37,7 +37,7 @@ export default function FloatingButtons() {
           href={phoneHref(site.phone)}
           className="w-[52px] h-[52px] rounded-full bg-green-600 text-white flex items-center justify-center text-2xl shadow-[0_4px_15px_rgba(0,0,0,0.3)] no-underline"
           aria-label="Call us"
-          title="Call us"
+          title={`Call ${site.phone}`}
           whileTap={{ opacity: 0.8 }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
