@@ -8,6 +8,7 @@ const defaults = {
   logo: "",
   address: "",
   phone: "",
+  phone2: "+91 9403143224",
   email: "",
   whatsapp: "",
   facebook: "",
@@ -78,8 +79,9 @@ export default function SiteSettings() {
         </div>
         <div>
           <h3 className="font-bold text-[#0F172A] mb-3 border-b pb-2">Contact</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <Field form={form} setForm={setForm} label="Phone" field="phone" placeholder="+91 9922996236" />
+            <Field form={form} setForm={setForm} label="Phone 2" field="phone2" placeholder="+91 9403143224" />
             <Field form={form} setForm={setForm} label="Email" field="email" placeholder="info@sudeepengineers.com" type="email" />
             <Field form={form} setForm={setForm} label="WhatsApp" field="whatsapp" placeholder="919922996236" />
           </div>

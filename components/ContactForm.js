@@ -1,6 +1,6 @@
 "use client";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
-import { phoneHref } from "@/lib/siteSettings.mjs";
+import { phoneHref, phoneNumbers } from "@/lib/siteSettings.mjs";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -126,7 +126,13 @@ export default function ContactForm() {
       </button>
 
       <p className="text-xs text-slate-600 text-center">
-        Or call us directly at <a href={phoneHref(site.phone)} className="text-green-400 no-underline">{site.phone}</a>
+        Or call us directly at{" "}
+        {phoneNumbers(site).map((number, index) => (
+          <span key={number}>
+            {index > 0 && " / "}
+            <a href={phoneHref(number)} className="text-green-400 no-underline">{number}</a>
+          </span>
+        ))}
       </p>
     </form>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/getSiteSettings";
-import { phoneHref, whatsappNumber } from "@/lib/siteSettings.mjs";
+import { phoneHref, phoneNumbers, whatsappNumber } from "@/lib/siteSettings.mjs";
 import { jsonForHtml } from "@/lib/sanitizeBlogHtml.mjs";
 
 export const metadata = {
@@ -27,6 +27,7 @@ export const metadata = {
 
 export default async function ContactPage() {
   const site = await getSiteSettings();
+  const numbers = phoneNumbers(site);
   const contactInfo = [
   {
     icon: <MapPin color="currentColor" size={24} />,
@@ -36,8 +37,8 @@ export default async function ContactPage() {
   {
     icon: <Phone color="currentColor" size={24} />,
     title: "Call Us",
-    content: site.phone,
-    link: phoneHref(site.phone),
+    content: numbers,
+    links: numbers.map((number) => phoneHref(number)),
   },
   {
     icon: <Mail color="currentColor" size={24} />,
@@ -77,16 +78,14 @@ export default async function ContactPage() {
             "@id": "https://sudeepengineers.com/#organization",
             name: "Sudeep Engineers",
             url: "https://sudeepengineers.com",
-            contactPoint: [
-              {
-                "@type": "ContactPoint",
-                telephone: site.phone,
-                contactType: "sales",
-                email: site.email,
-                areaServed: "IN",
-                availableLanguage: ["English", "Hindi", "Marathi"],
-              },
-            ],
+            contactPoint: numbers.map((number) => ({
+              "@type": "ContactPoint",
+              telephone: number,
+              contactType: "sales",
+              email: site.email,
+              areaServed: "IN",
+              availableLanguage: ["English", "Hindi", "Marathi"],
+            })),
           }),
         }}
       />
@@ -121,7 +120,15 @@ export default async function ContactPage() {
                   {info.icon}
                 </div>
                 <h3 className="font-heading font-semibold text-sm mb-2">{info.title}</h3>
-                {info.link ? (
+                {info.links ? (
+                  <div className="space-y-1">
+                    {info.links.map((link, linkIndex) => (
+                      <a key={link} href={link} className="block text-[color:var(--color-text-secondary)] text-sm no-underline hover:text-green-500 transition-colors">
+                        {info.content[linkIndex]}
+                      </a>
+                    ))}
+                  </div>
+                ) : info.link ? (
                   <a href={info.link} className="text-[color:var(--color-text-secondary)] text-sm no-underline hover:text-green-500 transition-colors" target={info.link.startsWith("http") ? "_blank" : undefined} rel={info.link.startsWith("http") ? "noopener noreferrer" : undefined}>
                     {info.content}
                   </a>
